@@ -3,7 +3,7 @@ import OfficeLayout from '../../components/office/OfficeLayout';
 import OfficePageHeader from '../../components/office/OfficePageHeader';
 import OfficeCard from '../../components/office/OfficeCard';
 import StatCard from '../../components/StatCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const MASTER_DEPARTMENTS = [
@@ -152,7 +152,7 @@ const MahadbtManagement = () => {
             {selectedApp.studentAttachment?.fileUrl && (
               <p style={{ margin: 0, gridColumn: '1 / -1' }}>
                 <strong>Attached Document File:</strong>{' '}
-                <a href={`http://localhost:5000${selectedApp.studentAttachment.fileUrl}`} target="_blank" rel="noopener noreferrer" style={{ color: '#0d9488', fontWeight: 800 }}>
+                <a href={getFileUrl(selectedApp.studentAttachment.fileUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#0d9488', fontWeight: 800 }}>
                   📄 View Submitted File ({selectedApp.studentAttachment.originalName})
                 </a>
               </p>
@@ -248,7 +248,7 @@ const MahadbtManagement = () => {
                       <td><code>{app.mahadbtDetails?.appRefNo || app.applicationId}</code></td>
                       <td>
                         {app.studentAttachment?.fileUrl ? (
-                          <a href={`http://localhost:5000${app.studentAttachment.fileUrl}`} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-secondary office-btn-sm">
+                          <a href={getFileUrl(app.studentAttachment.fileUrl)} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-secondary office-btn-sm">
                             📄 View File
                           </a>
                         ) : (

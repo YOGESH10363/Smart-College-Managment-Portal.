@@ -3,7 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import TeacherLayout from '../../components/teacher/TeacherLayout';
 import TeacherPageHeader from '../../components/teacher/TeacherPageHeader';
 import TeacherCard from '../../components/teacher/TeacherCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const PostNotice = () => {
@@ -192,7 +192,7 @@ const PostNotice = () => {
                 </div>
                 <p style={{ margin: '8px 0', color: '#475569', fontSize: '0.88rem', lineHeight: 1.5 }}>{n.content}</p>
                 {n.fileUrl && (
-                  <a href={`http://localhost:5000${n.fileUrl}`} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm" style={{ display: 'inline-block', marginTop: '6px' }}>
+                  <a href={getFileUrl(n.fileUrl)} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm" style={{ display: 'inline-block', marginTop: '6px' }}>
                     📎 View Notice PDF
                   </a>
                 )}

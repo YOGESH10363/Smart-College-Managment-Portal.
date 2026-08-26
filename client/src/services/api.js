@@ -1,8 +1,13 @@
 import axios from 'axios';
 
+// Resolve API base URL dynamically for Local Development vs Deployed Production
+const API_BASE_URL = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api`
+  : '/api';
+
 // Centralized Axios Configuration for MERN API with Tenant Header Interceptor
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -25,5 +30,17 @@ api.interceptors.request.use((config) => {
   } catch (e) {}
   return config;
 });
+
+// Environment-aware static file URL helper
+export const getFileUrl = (path) => {
+  if (!path) return '#';
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  
+  const rawApiUrl = import.meta.env.VITE_API_URL || '';
+  const domainBase = rawApiUrl.replace(/\/api\/?$/, '').replace(/\/$/, '');
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  
+  return domainBase ? `${domainBase}${cleanPath}` : cleanPath;
+};
 
 export default api;

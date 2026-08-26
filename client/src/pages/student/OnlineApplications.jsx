@@ -3,7 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import StudentLayout from '../../components/student/StudentLayout';
 import StudentPageHeader from '../../components/StudentPageHeader';
 import StudentCard from '../../components/student/StudentCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const OnlineApplications = () => {
@@ -289,10 +289,10 @@ const OnlineApplications = () => {
                       <td>
                         {app.officialDocument?.fileUrl ? (
                           <div style={{ display: 'flex', gap: '4px' }}>
-                            <a href={`http://localhost:5000${app.officialDocument.fileUrl}`} target="_blank" rel="noopener noreferrer" className="student-btn student-btn-success student-btn-sm">
+                            <a href={getFileUrl(app.officialDocument.fileUrl)} target="_blank" rel="noopener noreferrer" className="student-btn student-btn-success student-btn-sm">
                               🎓 View PDF
                             </a>
-                            <a href={`http://localhost:5000${app.officialDocument.fileUrl}?download=true`} className="student-btn student-btn-primary student-btn-sm">
+                            <a href={getFileUrl(`${app.officialDocument.fileUrl}?download=true`)} className="student-btn student-btn-primary student-btn-sm">
                               💾 Download
                             </a>
                           </div>

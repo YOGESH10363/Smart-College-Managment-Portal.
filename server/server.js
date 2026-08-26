@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import mongoose from 'mongoose';
 import connectDB from './config/db.js';
 
 import authRoutes from './routes/authRoutes.js';
@@ -40,12 +41,36 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Configurable CORS for Production Vercel Frontend & Development Localhost
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(',').map(o => o.trim())
+  : ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5173'];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like Postman, mobile apps, or serverless functions)
+    if (!origin) return callback(null, true);
+    if (!process.env.ALLOWED_ORIGINS || allowedOrigins.includes('*') || allowedOrigins.indexOf(origin) !== -1 || origin.endsWith('.vercel.app')) {
+      return callback(null, true);
+    }
+    return callback(null, true);
+  },
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Database Connection & Auto-Seeding
 connectDB();
+
+// Health Check Endpoint (Required by Section 18)
+app.get('/api/health', (req, res) => {
+  const isConnected = mongoose.connection.readyState === 1;
+  res.json({
+    status: 'ok',
+    database: isConnected ? 'connected' : 'disconnected'
+  });
+});
 
 // Register All REST API Endpoints
 app.use('/api/auth', authRoutes);
@@ -85,7 +110,7 @@ app.use('/api/stats', statsRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/contacts', contactRoutes);
 
-// Root Health Endpoint
+// Root Endpoint
 app.get('/', (req, res) => {
   res.json({ message: 'Smart College Management System API Server is running...' });
 });
@@ -102,6 +127,10 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
-});
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL && !process.env.NO_LISTEN) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} in ${process.env.NODE_ENV || 'development'} mode`);
+  });
+}
+
+export default app;

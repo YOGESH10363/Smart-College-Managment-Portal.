@@ -3,7 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import TeacherLayout from '../../components/teacher/TeacherLayout';
 import TeacherPageHeader from '../../components/teacher/TeacherPageHeader';
 import TeacherCard from '../../components/teacher/TeacherCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 
 const CreateAssignment = () => {
   const { user } = useContext(AuthContext);
@@ -138,7 +138,7 @@ const CreateAssignment = () => {
             <p style={{ color: '#475569', margin: '4px 0 0' }}>{evaluatingSub.submissionText}</p>
             {evaluatingSub.fileUrl && (
               <div style={{ marginTop: '10px' }}>
-                <a href={`http://localhost:5000${evaluatingSub.fileUrl}`} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm">
+                <a href={getFileUrl(evaluatingSub.fileUrl)} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm">
                   📄 View Student PDF Solution
                 </a>
               </div>
@@ -258,7 +258,7 @@ const CreateAssignment = () => {
                     <td>{s.assignmentTitle}</td>
                     <td>
                       {s.fileUrl ? (
-                        <a href={`http://localhost:5000${s.fileUrl}`} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm">
+                        <a href={getFileUrl(s.fileUrl)} target="_blank" rel="noopener noreferrer" className="teacher-btn teacher-btn-secondary teacher-btn-sm">
                           📄 View Student PDF
                         </a>
                       ) : (

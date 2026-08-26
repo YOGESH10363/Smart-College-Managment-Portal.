@@ -1,106 +1,119 @@
-# Smart College Management Portal (MERN Stack Mini Project)
-
-🎓 **Academic Practical Project for BSc IT / Computer Science**  
-**Institution Identity:** Gokhale Education Society's N.B. Mehta (Valwada) Science College, Bordi - 401701
+# SMART COLLEGE MANAGEMENT SYSTEM
+## Multi-Tenant Educational ERP Platform (MERN Stack + Vercel)
 
 ---
 
-## 📌 Project Overview
-The **Smart College Management Portal** is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) web application transformed from a static college portal design. It preserves the exact visual identity (purple/pink gradient background, glassmorphism login card, college banner, rounded cards, hover animations) while implementing real database-backed role-based dashboards for **Students**, **Teachers**, and **Admins**.
+### 🏛️ Project Overview
+The **Smart College Management System** is a enterprise-grade, multi-tenant Educational Resource Planning (ERP) platform designed for autonomous higher education institutions. Built on the MERN stack (MongoDB, Express.js, React.js, Node.js), it provides centralized digital governance while maintaining **100% strict multi-college tenant data isolation**.
 
 ---
 
-## 🛠️ Technology Stack
-- **Frontend:** React.js (Vite), React Router DOM v6, Axios, JSX, CSS3 (Gradient & Glassmorphism animations)
-- **Backend:** Node.js, Express.js REST APIs, CORS, Dotenv
-- **Database:** MongoDB + Mongoose ODM (with automatic self-seeding & MongoMemoryServer fallback)
-- **Package Manager:** npm
+### ✨ Key Features & User Dashboards
+- **Universal College Landing Page:** Multi-college selection with search, district filters (Palghar, Mumbai, Thane), and category filters.
+- **Strict Multi-Tenant Portal:** College-specific login authentication enforcing `collegeId + username + role + password`.
+- **7 Specialized User Roles:**
+  1. **Student:** Attendance percentage sync, Hall Tickets, Results, Fees, Library, Applications.
+  2. **Teacher / Faculty:** Class roster loading, Smart attendance marking, Notes upload, Assignments, Results upload.
+  3. **Librarian:** Catalog management, Book issuing/returning, Overdue fine calculation.
+  4. **Office Staff:** Fee ledger entry, Certificate application workflow, MAHADBT scholarship tracking.
+  5. **Exam Department:** Examination timetables, Hall Ticket publishing, Result approval & publishing.
+  6. **HOD (Head of Department):** Departmental oversight & faculty communication directory.
+  7. **Executive Admin:** User provisioning, Active/Inactive toggles, Credential recovery, System reports.
 
 ---
 
-## 🔑 Demo Viva Credentials
-
-| Role | Username | Password | Access Scope |
-| :--- | :--- | :--- | :--- |
-| 🧑‍🎓 **Student** | `student` | `1234` | View Attendance %, Notes, Exam Results, Assignments, Timetable, Notices, Submit Feedback |
-| 👩‍🏫 **Teacher** | `teacher` | `1234` | Mark Attendance, Upload Notes, Create Assignments, Upload Results, Student List CRUD, Post Notices |
-| 🏛️ **Admin** | `admin` | `1234` | Dashboard Analytics, Manage Students & Faculty, Publish Exam Results, System Overview |
+### 🛠️ Technology Stack
+- **Frontend:** React.js, React Router v6, Axios, Context API, Vite
+- **Backend:** Node.js, Express.js REST Framework
+- **Database:** MongoDB, Mongoose ODM (27 Collection Schemas)
+- **Deployment:** Vercel (Frontend & Serverless Express Functions) / MongoDB Atlas (Cloud Database)
 
 ---
 
-## 📁 Project Folder Structure
+### 💻 Local Laptop Development Setup
 
-```
-smart-college-portal/
-├── client/                      # React Frontend (Vite)
-│   ├── public/
-│   │   └── banner.png           # Preserved College Banner
-│   ├── src/
-│   │   ├── components/          # Reusable Components (BannerHeader, Navbar, DashboardCard, ProtectedRoute, StatCard)
-│   │   ├── context/             # AuthContext (Role & session management)
-│   │   ├── pages/               # Login, Student, Teacher, & Admin Pages
-│   │   │   ├── student/         # Attendance, Notes, Results, Assignments, Timetable, Notices, Profile, Feedback
-│   │   │   ├── teacher/         # StudentList (Real CRUD), MarkAttendance, UploadNotes, UploadResults, PostNotice
-│   │   │   └── admin/           # AdminDashboard (Metrics), PublishResults
-│   │   ├── services/            # Centralized Axios Configuration (`api.js`)
-│   │   ├── App.jsx              # Client-side Router Setup
-│   │   ├── index.css            # Signature Gradient & Glassmorphism CSS
-│   │   └── main.jsx
-│   └── package.json
-├── server/                      # Express Backend
-│   ├── config/                  # Database Connection (`db.js`)
-│   ├── controllers/             # Request Handler Logic (Student, Attendance, Result, etc.)
-│   ├── models/                  # Mongoose ODM Schemas (User, Student, Teacher, Attendance, Result, etc.)
-│   ├── routes/                  # Express REST API Routes
-│   ├── scripts/                 # Seed Script (`seedData.js`)
-│   ├── server.js                # Server Entry Point
-│   └── package.json
-├── SYLLABUS_MAPPING.md          # Practical to Code Mapping Document
-├── POSTMAN_TESTING.md           # Postman Endpoints Documentation
-└── README.md                    # Project Manual
-```
+#### 1. Prerequisites
+- Node.js (v18+ recommended)
+- Local MongoDB Service (running on `mongodb://127.0.0.1:27017`)
 
----
-
-## 🚀 How to Run the Application
-
-### 1. Installation
-Run the following command in the project root to install dependencies for both client and server:
-```bash
-npm run install:all
-```
-
-### 2. Start Backend Server
+#### 2. Running Backend Server
 ```bash
 cd server
+npm install
 npm run dev
+# Server runs on http://localhost:5000
 ```
-*(The server runs at `http://localhost:5000`. If local MongoDB is running, it connects to it; otherwise it initializes MongoMemoryServer and auto-seeds initial data automatically!)*
 
-### 3. Start Frontend Client
-In a new terminal window:
+#### 3. Running React Frontend
 ```bash
 cd client
+npm install
 npm run dev
+# Frontend runs on http://localhost:3000
 ```
-*(Open your browser at `http://localhost:5173`)*
 
 ---
 
-## 📚 Syllabus Concepts Demonstrated
-1. **JavaScript ES6:** Arrow Functions, Template Literals, Destructuring, Object Literals.
-2. **Array Higher-Order Functions:**
-   - `map()`: Dynamic rendering of Student Tables, Cards, Notices, Timetable.
-   - `filter()`: Live search filtering on Student Management, Notices, and Attendance.
-   - `reduce()`: Meaningful academic calculations for overall attendance percentage and GPA / average marks.
-3. **React Core:** JSX, Functional Components, Reusable Props (`DashboardCard`), `useState` Form State.
-4. **React Router & Context:** Client-side Routing, `ProtectedRoute` role authorization, `AuthContext`.
-5. **Axios Client:** Centralized HTTP requests (`GET`, `POST`, `PUT`, `DELETE`).
-6. **Express REST APIs:** Modular Router architecture with CORS and JSON parsing.
-7. **MongoDB Mongoose:** Structured ODM schemas with real CRUD operations on Student records.
+### ☁️ Production Deployment (Vercel + MongoDB Atlas)
+
+#### 1. MongoDB Atlas Setup
+1. Create a cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Create a Database User and Network Access rule (`0.0.0.0/0` for cloud deployment).
+3. Copy your connection string (`mongodb+srv://user:pass@cluster.mongodb.net/smart_college_db`).
+
+#### 2. Safe Data Migration from Local to Atlas
+```bash
+# Export local MongoDB collections to Extended JSON dump
+node server/scripts/exportLocalDB.js
+
+# Import dump into MongoDB Atlas
+$env:ATLAS_MONGO_URI="your_mongodb_atlas_connection_string"
+node server/scripts/importToAtlas.js
+
+# Verify record count match between Local & Atlas
+node server/scripts/verifyMigration.js
+```
+
+#### 3. Vercel Environment Variables Configuration
+In Vercel Dashboard ➔ Project Settings ➔ Environment Variables, add:
+- `MONGODB_URI` = `your_mongodb_atlas_connection_string`
+- `NODE_ENV` = `production`
+- `JWT_SECRET` = `your_production_jwt_secret`
+- `VITE_API_URL` = `/api`
 
 ---
 
-## 📄 Academic Deliverables
-- [`SYLLABUS_MAPPING.md`](file:///c:/Users/YOGESH/Desktop/website/SYLLABUS_MAPPING.md) — Comprehensive practical mapping table.
-- [`POSTMAN_TESTING.md`](file:///c:/Users/YOGESH/Desktop/website/POSTMAN_TESTING.md) — REST API request payloads and cURL commands.
+### 🔑 Default Demo Login Credentials (N.B. Mehta Science College)
+
+**Target College:** Gokhale Education Society's N.B. Mehta (Valwada) Science College, Bordi (`collegeId: 6a8d0a5dbda3501e8688cfa7`)
+
+| Role | Username | Password | User Name |
+|---|---|---|---|
+| **Student** | `student` | `1234` | Rahul Sharma |
+| **Teacher** | `teacher` | `1234` | Prof. Anjali Patel |
+| **Librarian** | `librarian` | `1234` | Mr. Ramesh Joshi |
+| **Office Staff** | `office` | `1234` | Mrs. Sunita Kulkarni |
+| **Exam Dept** | `exam_department` | `1234` | Exam Controller Officer |
+| **Admin** | `admin` | `1234` | Principal Executive Admin |
+| **HOD (IT/CS)** | `hod_it` | `1234` | Demo IT/CS HOD |
+
+---
+
+### 📑 REST API Endpoint Summary
+
+- **Health Check:** `GET /api/health`
+- **Colleges Dataset:** `GET /api/colleges?limit=300`
+- **Authentication:** `POST /api/auth/login`
+- **Attendance:** `GET /api/attendance/roster`, `POST /api/attendance/mark`
+- **Exams & Hall Tickets:** `GET /api/exams`, `GET /api/hall-tickets/student`
+- **Results:** `GET /api/results/student`, `POST /api/results/upload`
+- **Library:** `GET /api/books`, `POST /api/library/issue`, `POST /api/library/return`
+- **Applications:** `GET /api/applications`, `POST /api/applications/apply`
+- **Fees:** `GET /api/fees/student`, `POST /api/fees/pay`
+
+---
+
+### 🛠️ Troubleshooting
+
+- **"Unable to load colleges"**: Ensure `GET /api/health` returns `{ status: "ok", database: "connected" }`.
+- **Cross-College Login Error**: Ensure the selected portal matches the account's registered `collegeId`.

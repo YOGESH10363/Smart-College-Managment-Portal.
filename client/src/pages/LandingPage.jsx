@@ -63,7 +63,7 @@ const LandingPage = () => {
       setLoadingColleges(false);
     } catch (err) {
       console.error('Error fetching colleges dataset:', err);
-      setCollegesError('Unable to load colleges dataset.');
+      setCollegesError('Unable to load colleges. Please retry.');
       setLoadingColleges(false);
     }
   };

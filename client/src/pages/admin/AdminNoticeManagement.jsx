@@ -3,7 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import AdminLayout from '../../components/admin/AdminLayout';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import AdminCard from '../../components/admin/AdminCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const AUDIENCE_OPTIONS = [
@@ -432,7 +432,7 @@ const AdminNoticeManagement = () => {
                             {n.content}
                           </p>
                           {n.fileUrl && (
-                            <a href={`http://localhost:5000${n.fileUrl}`} target="_blank" rel="noopener noreferrer" style={{ color: '#7e22ce', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none' }}>
+                            <a href={getFileUrl(n.fileUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#7e22ce', fontSize: '0.75rem', fontWeight: 700, textDecoration: 'none' }}>
                               📎 View Attachment PDF
                             </a>
                           )}

@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "6a8d7246e8d90d602cb9392f",
+    "assignmentId": "6a8d7246e8d90d602cb9392d",
+    "assignmentTitle": "Lab Assignment 5 - Express REST API",
+    "rollNo": "IT-101",
+    "studentName": "Rahul Sharma",
+    "teacherName": "Prof. Anjali Patel",
+    "submissionText": "https://github.com/example/express-api",
+    "marks": 95,
+    "feedback": "Excellent REST API implementation!",
+    "status": "Evaluated",
+    "originalFileName": "",
+    "storedFileName": "",
+    "filePath": "",
+    "fileUrl": "",
+    "fileType": "",
+    "fileSize": 0,
+    "submittedAt": "2026-08-25",
+    "createdAt": "2026-08-25T10:45:26.024Z",
+    "updatedAt": "2026-08-25T19:16:01.119Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

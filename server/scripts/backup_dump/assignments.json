@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "6a8d7246e8d90d602cb9392d",
+    "title": "Lab Assignment 5 - Express REST API",
+    "description": "Build complete REST endpoints for college management system",
+    "dueDate": "2026-08-30",
+    "subject": "Advanced Web Development",
+    "department": "Information Technology",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "createdBy": "Prof. Anjali Patel",
+    "originalFileName": "",
+    "storedFileName": "",
+    "filePath": "",
+    "fileUrl": "",
+    "fileType": "",
+    "fileSize": 0,
+    "createdAt": "2026-08-25T10:45:26.021Z",
+    "updatedAt": "2026-08-25T19:16:01.091Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

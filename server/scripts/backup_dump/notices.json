@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "6a8d7246e8d90d602cb93933",
+    "title": "Internal Assessment Test Schedule",
+    "content": "Internal theory tests commence from next Monday.",
+    "postedBy": "Prof. Anjali Patel",
+    "targetAudience": "All Students",
+    "department": "Information Technology",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "priority": "High",
+    "originalFileName": "",
+    "storedFileName": "",
+    "filePath": "",
+    "fileUrl": "",
+    "fileType": "",
+    "fileSize": 0,
+    "createdAt": "2026-08-25T10:45:26.028Z",
+    "updatedAt": "2026-08-25T19:16:01.150Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

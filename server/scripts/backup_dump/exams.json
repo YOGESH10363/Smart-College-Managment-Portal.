@@ -1,0 +1,19 @@
+[
+  {
+    "_id": "6a8d0a5d99c86666f840f8f9",
+    "title": "Semester V Internal Theory Exam",
+    "examType": "Internal Examination",
+    "subject": "Advanced Web Development",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "date": "2026-09-10",
+    "startTime": "10:00 AM",
+    "endTime": "11:30 AM",
+    "room": "Hall 3",
+    "status": "Published",
+    "__v": 0,
+    "createdAt": "2026-08-25T03:22:05.310Z",
+    "updatedAt": "2026-08-25T19:16:01.076Z",
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "6a8d0a5d99c86666f840f8f1",
+    "rollNo": "IT-101",
+    "studentName": "Rahul Sharma",
+    "bookId": "BK-101",
+    "bookTitle": "Mastering the MERN Stack",
+    "issueDate": "2026-08-10",
+    "dueDate": "2026-08-24",
+    "returnDate": "",
+    "renewalCount": 0,
+    "status": "Issued",
+    "__v": 0,
+    "createdAt": "2026-08-25T03:22:05.294Z",
+    "updatedAt": "2026-08-25T19:16:01.048Z",
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  },
+  {
+    "_id": "6a8d0a5d99c86666f840f8f2",
+    "rollNo": "IT-101",
+    "studentName": "Rahul Sharma",
+    "bookId": "BK-103",
+    "bookTitle": "Database System Concepts",
+    "issueDate": "2026-08-01",
+    "dueDate": "2026-08-15",
+    "returnDate": "",
+    "renewalCount": 1,
+    "status": "Overdue",
+    "__v": 0,
+    "createdAt": "2026-08-25T03:22:05.294Z",
+    "updatedAt": "2026-08-25T19:16:01.048Z",
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-08-26T19:34:50.852Z",
+  "collections": [
+    {
+      "collection": "events",
+      "count": 0
+    },
+    {
+      "collection": "librarytransactions",
+      "count": 2
+    },
+    {
+      "collection": "books",
+      "count": 4
+    },
+    {
+      "collection": "users",
+      "count": 15
+    },
+    {
+      "collection": "departments",
+      "count": 8
+    },
+    {
+      "collection": "profilechangerequests",
+      "count": 0
+    },
+    {
+      "collection": "assignmentsubmissions",
+      "count": 1
+    },
+    {
+      "collection": "assignments",
+      "count": 1
+    },
+    {
+      "collection": "supporttickets",
+      "count": 0
+    },
+    {
+      "collection": "subjects",
+      "count": 0
+    },
+    {
+      "collection": "exams",
+      "count": 1
+    },
+    {
+      "collection": "attendances",
+      "count": 1
+    },
+    {
+      "collection": "notifications",
+      "count": 9
+    },
+    {
+      "collection": "colleges",
+      "count": 91
+    },
+    {
+      "collection": "halltickets",
+      "count": 1
+    },
+    {
+      "collection": "applications",
+      "count": 4
+    },
+    {
+      "collection": "notes",
+      "count": 1
+    },
+    {
+      "collection": "courses",
+      "count": 0
+    },
+    {
+      "collection": "results",
+      "count": 5
+    },
+    {
+      "collection": "feedbacks",
+      "count": 0
+    },
+    {
+      "collection": "teachers",
+      "count": 7
+    },
+    {
+      "collection": "staffs",
+      "count": 6
+    },
+    {
+      "collection": "notices",
+      "count": 1
+    },
+    {
+      "collection": "students",
+      "count": 11
+    },
+    {
+      "collection": "credentialrecoveries",
+      "count": 1
+    },
+    {
+      "collection": "timetables",
+      "count": 0
+    },
+    {
+      "collection": "fees",
+      "count": 7
+    }
+  ]
+}

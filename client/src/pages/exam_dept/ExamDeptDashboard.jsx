@@ -6,7 +6,7 @@ import ExamPageHeader from '../../components/exam_dept/ExamPageHeader';
 import ExamCard from '../../components/exam_dept/ExamCard';
 import DashboardCard from '../../components/DashboardCard';
 import StatCard from '../../components/StatCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const ExamDeptDashboard = () => {
@@ -101,7 +101,7 @@ const ExamDeptDashboard = () => {
                 </div>
                 <p style={{ margin: '6px 0', color: '#1e3a8a', fontSize: '0.86rem' }}>{n.content}</p>
                 {n.fileUrl && (
-                  <a href={`http://localhost:5000${n.fileUrl}`} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: '0.8rem', fontWeight: 700 }}>
+                  <a href={getFileUrl(n.fileUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: '0.8rem', fontWeight: 700 }}>
                     📎 View Notice PDF
                   </a>
                 )}

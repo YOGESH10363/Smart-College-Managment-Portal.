@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "6a8d0a5d99c86666f840f8fb",
+    "rollNo": "IT-101",
+    "studentName": "Rahul Sharma",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "examType": "Semester V Final Examination",
+    "examCenter": "N.B. Mehta Science College, Bordi - Hall 3",
+    "schedule": [
+      {
+        "subject": "Advanced Web Development",
+        "date": "2026-09-10",
+        "time": "10:00 AM - 01:00 PM",
+        "room": "Hall 3",
+        "_id": "6a8d0a5d99c86666f840f8fc"
+      },
+      {
+        "subject": "Software Engineering",
+        "date": "2026-09-12",
+        "time": "10:00 AM - 01:00 PM",
+        "room": "Hall 3",
+        "_id": "6a8d0a5d99c86666f840f8fd"
+      }
+    ],
+    "status": "Published",
+    "createdAt": "2026-08-25T03:22:05.320Z",
+    "updatedAt": "2026-08-25T19:16:01.080Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

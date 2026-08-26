@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import OfficeLayout from '../../components/office/OfficeLayout';
 import OfficePageHeader from '../../components/office/OfficePageHeader';
 import OfficeCard from '../../components/office/OfficeCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const COMMON_DOCS = [
@@ -254,7 +254,7 @@ const ApplicationWorkflow = () => {
                       </td>
                       <td>
                         {app.fileUrl || app.studentAttachment?.fileUrl ? (
-                          <a href={`http://localhost:5000${app.fileUrl || app.studentAttachment.fileUrl}`} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-secondary office-btn-sm">
+                          <a href={getFileUrl(app.fileUrl || app.studentAttachment.fileUrl)} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-secondary office-btn-sm">
                             📄 View File
                           </a>
                         ) : (
@@ -263,7 +263,7 @@ const ApplicationWorkflow = () => {
                       </td>
                       <td>
                         {app.officialDocument?.fileUrl ? (
-                          <a href={`http://localhost:5000${app.officialDocument.fileUrl}`} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-success office-btn-sm">
+                          <a href={getFileUrl(app.officialDocument.fileUrl)} target="_blank" rel="noopener noreferrer" className="office-btn office-btn-success office-btn-sm">
                             🎓 Issued PDF
                           </a>
                         ) : (

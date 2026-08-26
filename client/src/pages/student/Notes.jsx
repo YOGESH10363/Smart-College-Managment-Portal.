@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import StudentLayout from '../../components/student/StudentLayout';
 import StudentPageHeader from '../../components/StudentPageHeader';
 import StudentCard from '../../components/student/StudentCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const Notes = () => {
@@ -76,7 +76,7 @@ const Notes = () => {
                 {note.fileUrl ? (
                   <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                     <a
-                      href={`http://localhost:5000${note.fileUrl}`}
+                      href={getFileUrl(note.fileUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="student-btn student-btn-secondary student-btn-sm"
@@ -85,7 +85,7 @@ const Notes = () => {
                       👁️ View PDF
                     </a>
                     <a
-                      href={`http://localhost:5000${note.fileUrl}?download=true`}
+                      href={getFileUrl(`${note.fileUrl}?download=true`)}
                       className="student-btn student-btn-primary student-btn-sm"
                       style={{ flex: 1 }}
                     >

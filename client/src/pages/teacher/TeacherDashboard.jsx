@@ -6,7 +6,7 @@ import TeacherPageHeader from '../../components/teacher/TeacherPageHeader';
 import TeacherCard from '../../components/teacher/TeacherCard';
 import DashboardCard from '../../components/DashboardCard';
 import StatCard from '../../components/StatCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 import Loading from '../../components/Loading';
 
 const TeacherDashboard = () => {
@@ -184,7 +184,7 @@ const TeacherDashboard = () => {
                 </div>
                 <p style={{ margin: '6px 0', color: '#5b21b6', fontSize: '0.86rem' }}>{n.content}</p>
                 {n.fileUrl && (
-                  <a href={`http://localhost:5000${n.fileUrl}`} target="_blank" rel="noopener noreferrer" style={{ color: '#7c3aed', fontSize: '0.8rem', fontWeight: 700 }}>
+                  <a href={getFileUrl(n.fileUrl)} target="_blank" rel="noopener noreferrer" style={{ color: '#7c3aed', fontSize: '0.8rem', fontWeight: 700 }}>
                     📎 View Notice Attachment PDF
                   </a>
                 )}

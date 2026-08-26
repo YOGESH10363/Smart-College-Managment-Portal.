@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "6a8d7246e8d90d602cb93928",
+    "rollNo": "IT-101",
+    "studentName": "Rahul Sharma",
+    "subject": "Advanced Web Development",
+    "department": "Information Technology",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "division": "A",
+    "date": "2026-08-25",
+    "status": "Present",
+    "createdAt": "2026-08-25T10:45:26.010Z",
+    "updatedAt": "2026-08-25T19:16:01.086Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]

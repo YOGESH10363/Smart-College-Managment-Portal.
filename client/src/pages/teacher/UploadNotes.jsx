@@ -3,7 +3,7 @@ import { AuthContext } from '../../context/AuthContext';
 import TeacherLayout from '../../components/teacher/TeacherLayout';
 import TeacherPageHeader from '../../components/teacher/TeacherPageHeader';
 import TeacherCard from '../../components/teacher/TeacherCard';
-import api from '../../services/api';
+import api, { getFileUrl } from '../../services/api';
 
 const UploadNotes = () => {
   const { user } = useContext(AuthContext);
@@ -224,7 +224,7 @@ const UploadNotes = () => {
                       {n.fileUrl ? (
                         <div style={{ display: 'flex', gap: '6px' }}>
                           <a
-                            href={`http://localhost:5000${n.fileUrl}`}
+                            href={getFileUrl(n.fileUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="teacher-btn teacher-btn-secondary teacher-btn-sm"
@@ -232,7 +232,7 @@ const UploadNotes = () => {
                             👁️ View PDF
                           </a>
                           <a
-                            href={`http://localhost:5000${n.fileUrl}?download=true`}
+                            href={getFileUrl(`${n.fileUrl}?download=true`)}
                             className="teacher-btn teacher-btn-primary teacher-btn-sm"
                           >
                             💾 Download

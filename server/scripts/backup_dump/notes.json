@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "6a8d7246e8d90d602cb9392b",
+    "title": "Unit 4 - React Hooks & Express Controllers",
+    "subject": "Advanced Web Development",
+    "description": "Comprehensive study notes for MERN stack",
+    "department": "Information Technology",
+    "course": "BSc IT",
+    "semester": "Semester V",
+    "division": "A",
+    "uploadedBy": "Prof. Anjali Patel",
+    "originalFileName": "",
+    "storedFileName": "",
+    "filePath": "",
+    "fileUrl": "",
+    "fileType": "",
+    "fileSize": 0,
+    "createdAt": "2026-08-25T10:45:26.019Z",
+    "updatedAt": "2026-08-25T19:16:01.138Z",
+    "__v": 0,
+    "collegeId": "6a8d0a5dbda3501e8688cfa7"
+  }
+]
