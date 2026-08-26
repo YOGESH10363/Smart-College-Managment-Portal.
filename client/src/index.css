@@ -1,0 +1,657 @@
+/* ===== GLOBAL PORTAL BASE & RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #0f172a;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ===== SCOPED UNIVERSAL LANDING PAGE STYLES ===== */
+
+.landing-page-wrapper {
+  min-height: 100vh;
+  background: #090e1a;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. Landing Header Bar */
+.landing-page-wrapper .portal-header {
+  background: #0b1021;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.landing-page-wrapper .portal-header-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.landing-page-wrapper .universal-platform-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.landing-page-wrapper .platform-logo-icon {
+  font-size: 2rem;
+  background: linear-gradient(135deg, #c084fc, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.landing-page-wrapper .platform-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-page-wrapper .platform-title-main {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.landing-page-wrapper .platform-title-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #c084fc;
+  letter-spacing: 1px;
+}
+
+.landing-page-wrapper .portal-logo-banner {
+  height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+
+.landing-page-wrapper .excellence-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(30, 27, 75, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 8px 18px;
+  border-radius: 30px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 4px 15px rgba(126, 34, 206, 0.25);
+}
+
+.landing-page-wrapper .badge-100-number {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #facc15;
+  font-family: inherit;
+}
+
+.landing-page-wrapper .badge-100-text {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #f3e8ff;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* 2. Landing Hero Section with Subtle Campus Background */
+.landing-page-wrapper .portal-hero-section {
+  position: relative;
+  min-height: calc(100vh - 140px);
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.85) 50%, rgba(49, 16, 75, 0.88) 100%),
+    url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.landing-page-wrapper .portal-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(192, 132, 252, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.landing-page-wrapper .portal-hero-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 32px 30px 20px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Left Hero Content */
+.landing-page-wrapper .hero-left-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.landing-page-wrapper .welcome-tag {
+  display: inline-block;
+  color: #d8b4fe;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+  align-self: flex-start;
+}
+
+.landing-page-wrapper .hero-title {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.landing-page-wrapper .title-gradient {
+  background: linear-gradient(90deg, #c084fc, #e879f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.landing-page-wrapper .hero-subtitle {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+/* 12 Features Grid */
+.landing-page-wrapper .features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.landing-page-wrapper .feature-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px 10px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.landing-page-wrapper .feature-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(192, 132, 252, 0.5);
+  box-shadow: 0 10px 25px rgba(126, 34, 206, 0.25);
+}
+
+.landing-page-wrapper .f-icon {
+  font-size: 1.35rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-page-wrapper .f-blue .f-icon { background: rgba(59, 130, 246, 0.25); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+.landing-page-wrapper .f-purple .f-icon { background: rgba(168, 85, 247, 0.25); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+.landing-page-wrapper .f-orange .f-icon { background: rgba(249, 115, 22, 0.25); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.3); }
+.landing-page-wrapper .f-green .f-icon { background: rgba(34, 197, 94, 0.25); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+.landing-page-wrapper .f-teal .f-icon { background: rgba(20, 184, 166, 0.25); color: #2dd4bf; border: 1px solid rgba(20, 184, 166, 0.3); }
+.landing-page-wrapper .f-pink .f-icon { background: rgba(236, 72, 153, 0.25); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); }
+.landing-page-wrapper .f-yellow .f-icon { background: rgba(234, 179, 8, 0.25); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
+.landing-page-wrapper .f-indigo .f-icon { background: rgba(99, 102, 241, 0.25); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.3); }
+
+.landing-page-wrapper .f-text h4 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.landing-page-wrapper .f-text p {
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+/* Right Column: Premium White College Selection Card */
+.landing-page-wrapper .hero-right-card {
+  display: flex;
+  justify-content: center;
+}
+
+.landing-page-wrapper .login-glass-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 30px 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 35px rgba(168, 85, 247, 0.25);
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  animation: fadeIn 0.5s ease;
+}
+
+.landing-page-wrapper .login-card-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.landing-page-wrapper .shield-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  border: 1px solid #d8b4fe;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
+}
+
+.landing-page-wrapper .shield-icon {
+  font-size: 1.8rem;
+}
+
+.landing-page-wrapper .login-card-header h2 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  font-weight: 900;
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+.landing-page-wrapper .login-card-header p {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Input Fields & Dropdowns */
+.landing-page-wrapper .portal-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.landing-page-wrapper .portal-input:focus {
+  background: #ffffff;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Multi-College Selector Scrollable List */
+.landing-page-wrapper .college-search-box {
+  margin-bottom: 12px;
+}
+
+.landing-page-wrapper .college-list-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.landing-page-wrapper .college-list-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.landing-page-wrapper .college-list-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.landing-page-wrapper .college-item-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.landing-page-wrapper .college-item-card:hover {
+  background: #faf5ff;
+  border-color: #c084fc;
+  box-shadow: 0 4px 14px rgba(147, 51, 234, 0.12);
+  transform: translateY(-2px);
+}
+
+.landing-page-wrapper .college-item-card.selected {
+  background: #faf5ff;
+  border: 2px solid #8b5cf6;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.2);
+}
+
+.landing-page-wrapper .college-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.landing-page-wrapper .college-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.landing-page-wrapper .college-code-badge {
+  background: #f3e8ff;
+  color: #7e22ce;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.landing-page-wrapper .college-meta {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.landing-page-wrapper .select-college-btn {
+  color: #8b5cf6;
+  font-weight: 700;
+}
+
+.landing-page-wrapper .selected-check-badge {
+  color: #16a34a;
+  font-size: 0.74rem;
+  font-weight: 900;
+  align-self: flex-end;
+}
+
+.landing-page-wrapper .selected-college-preview-box {
+  background: #faf5ff;
+  border: 1.5px solid #e9d5ff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.landing-page-wrapper .preview-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #7e22ce;
+  text-transform: uppercase;
+}
+
+.landing-page-wrapper .preview-title {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 2px 0;
+}
+
+.landing-page-wrapper .preview-sub {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.landing-page-wrapper .portal-error-alert {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.landing-page-wrapper .portal-submit-btn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.landing-page-wrapper .portal-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.5);
+}
+
+.landing-page-wrapper .portal-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 3. Platform Statistics Strip */
+.landing-page-wrapper .portal-stats-strip {
+  position: relative;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 30px;
+  backdrop-filter: blur(12px);
+}
+
+.landing-page-wrapper .stats-strip-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.landing-page-wrapper .stat-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-page-wrapper .stat-s-icon {
+  font-size: 1.8rem;
+  background: rgba(192, 132, 252, 0.15);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+.landing-page-wrapper .stat-strip-item h3 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.landing-page-wrapper .stat-strip-item p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* 4. Official Institutional Footer */
+.landing-page-wrapper .portal-footer {
+  background: #060a12;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.landing-page-wrapper .portal-footer-container {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr 1fr;
+  gap: 25px;
+  align-items: center;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.landing-page-wrapper .quote-col {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-page-wrapper .quote-icon {
+  font-size: 2rem;
+  color: #c084fc;
+  line-height: 1;
+}
+
+.landing-page-wrapper .quote-text {
+  font-style: italic;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.landing-page-wrapper .social-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.landing-page-wrapper .social-heading {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.landing-page-wrapper .social-links-grid {
+  display: flex;
+  gap: 10px;
+}
+
+.landing-page-wrapper .social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.landing-page-wrapper .social-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(192, 132, 252, 0.25);
+  border-color: #c084fc;
+  box-shadow: 0 4px 12px rgba(192, 132, 252, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Layout for Landing Page */
+@media (max-width: 1100px) {
+  .landing-page-wrapper .portal-hero-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .landing-page-wrapper .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .landing-page-wrapper .portal-footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-page-wrapper .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .landing-page-wrapper .hero-title {
+    font-size: 2rem;
+  }
+  .landing-page-wrapper .portal-header-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .landing-page-wrapper .portal-footer-container {
+    grid-template-columns: 1fr;
+  }
+}

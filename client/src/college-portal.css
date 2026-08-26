@@ -1,0 +1,605 @@
+/* ==========================================================================
+   COLLEGE PORTAL LOGIN PAGE DESIGN SYSTEM
+   Route: /college/:collegeId
+   Fully Scoped Under .college-portal-page Wrapper
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+.college-portal-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #090e1a 0%, #0f172a 40%, #1e1b4b 75%, #2e1065 100%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. Header Bar */
+.college-portal-page .portal-header-bar {
+  background: rgba(11, 16, 33, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 36px;
+  position: relative;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+}
+
+.college-portal-page .portal-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.college-portal-page .platform-brand-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.college-portal-page .platform-logo-symbol {
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #c084fc, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.college-portal-page .platform-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.college-portal-page .platform-main-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.college-portal-page .platform-sub-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #c084fc;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.college-portal-page .header-badge-pill {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #e9d5ff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.college-portal-page .change-college-cta {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.college-portal-page .change-college-cta:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #c084fc;
+  transform: translateY(-1px);
+}
+
+/* 2. Styled Progress Tracker Bar */
+.college-portal-page .step-tracker-bar {
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 30px;
+}
+
+.college-portal-page .step-tracker-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.college-portal-page .tracker-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #64748b;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.college-portal-page .tracker-step.completed {
+  color: #a855f7;
+  cursor: pointer;
+}
+
+.college-portal-page .tracker-step.active {
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.college-portal-page .tracker-num {
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.college-portal-page .tracker-step.completed .tracker-num {
+  background: #a855f7;
+  color: #ffffff;
+}
+
+.college-portal-page .tracker-step.active .tracker-num {
+  background: #c084fc;
+  color: #0f172a;
+}
+
+.college-portal-page .tracker-arrow {
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+/* 3. Main Portal Body Layout */
+.college-portal-page .portal-main-wrapper {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  width: 100%;
+  flex: 1;
+}
+
+.college-portal-page .portal-two-column-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Left Column: Dynamic Institution Card & Highlights */
+.college-portal-page .portal-left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.college-portal-page .institution-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 28px 30px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.college-portal-page .institution-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 50%, #3b82f6 100%);
+}
+
+.college-portal-page .institution-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #c084fc;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.college-portal-page .institution-name {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-bottom: 14px;
+  letter-spacing: -0.4px;
+}
+
+.college-portal-page .institution-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.college-portal-page .meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.college-portal-page .meta-link {
+  color: #38bdf8 !important;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.college-portal-page .meta-link:hover {
+  text-decoration: underline;
+  color: #7dd3fc !important;
+}
+
+.college-portal-page .portal-intro-desc {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Feature Showcase Cards (6 Grid) */
+.college-portal-page .college-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.college-portal-page .feature-highlight-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.25s ease;
+}
+
+.college-portal-page .feature-highlight-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(192, 132, 252, 0.4);
+  transform: translateY(-2px);
+}
+
+.college-portal-page .feat-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.college-portal-page .feat-info h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.college-portal-page .feat-info p {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* Right Column: Premium Glass Login Card */
+.college-portal-page .portal-right-section {
+  display: flex;
+  justify-content: center;
+}
+
+.college-portal-page .portal-login-card {
+  width: 100%;
+  max-width: 490px;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 36px 32px;
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(168, 85, 247, 0.25);
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: portalFadeIn 0.4s ease-out;
+}
+
+@keyframes portalFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.college-portal-page .card-header-block {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.college-portal-page .login-lock-badge {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 12px;
+  border: 1px solid #d8b4fe;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.15);
+}
+
+.college-portal-page .card-header-block h2 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+}
+
+.college-portal-page .card-header-block p {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Login Form Controls */
+.college-portal-page .portal-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.college-portal-page .portal-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.college-portal-page .input-left-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 1.15rem;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.college-portal-page .portal-input,
+.college-portal-page .portal-select {
+  width: 100%;
+  height: 50px;
+  padding: 10px 14px 10px 44px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  color: #0f172a;
+  outline: none;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.college-portal-page .portal-input:focus,
+.college-portal-page .portal-select:focus {
+  background: #ffffff;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
+}
+
+.college-portal-page .password-toggle-btn {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #64748b;
+  padding: 4px;
+}
+
+.college-portal-page .form-remember-forgot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  margin-top: -2px;
+}
+
+.college-portal-page .remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.college-portal-page .forgot-pass-link {
+  color: #7c3aed !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.college-portal-page .forgot-pass-link:hover {
+  text-decoration: underline;
+}
+
+.college-portal-page .portal-error-banner {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.college-portal-page .submit-login-cta {
+  height: 52px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.college-portal-page .submit-login-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.55);
+}
+
+.college-portal-page .submit-login-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Demo Credentials Box */
+.college-portal-page .demo-accordion-card {
+  margin-top: 18px;
+  border: 1px dashed #c084fc;
+  border-radius: 14px;
+  background: #faf5ff;
+  overflow: hidden;
+}
+
+.college-portal-page .demo-trigger-btn {
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  color: #7e22ce;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.college-portal-page .demo-content-body {
+  padding: 10px 14px 14px;
+  border-top: 1px solid #f3e8ff;
+}
+
+.college-portal-page .demo-instruction-text {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.college-portal-page .demo-role-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.college-portal-page .demo-role-btn {
+  background: #ffffff;
+  border: 1px solid #e9d5ff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  transition: all 0.2s ease;
+}
+
+.college-portal-page .demo-role-btn:hover {
+  background: #f3e8ff;
+  border-color: #c084fc;
+}
+
+.college-portal-page .demo-role-btn code {
+  color: #7e22ce;
+  font-weight: 800;
+  font-family: monospace;
+}
+
+.college-portal-page .forgot-id-row {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.college-portal-page .forgot-id-link {
+  color: #64748b !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.college-portal-page .forgot-id-link:hover {
+  color: #7c3aed !important;
+  text-decoration: underline;
+}
+
+/* 4. Portal Footer Strip */
+.college-portal-page .portal-bottom-footer {
+  background: #060a12;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 30px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Responsive Layout Breakpoints */
+@media (max-width: 1024px) {
+  .college-portal-page .portal-two-column-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .college-portal-page .portal-login-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .college-portal-page .portal-header-bar {
+    padding: 14px 20px;
+  }
+  .college-portal-page .portal-header-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .college-portal-page .college-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .college-portal-page .step-tracker-container {
+    flex-wrap: wrap;
+  }
+}
